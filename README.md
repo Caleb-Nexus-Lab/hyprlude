@@ -8,8 +8,9 @@ tout configurer soi-même et sans abandonner son bureau actuel.
 > **Projet jeune**, partagé tel quel, sans garantie. Il n'a été testé qu'en machine virtuelle : si tu
 > l'essaies sur un vrai PC, ton retour est le bienvenu dans les *Issues*, même si tout va bien.
 >
-> Projet conçu par Caleb à partir de sa configuration personnelle, et développé avec l'aide de Claude
-> (IA d'Anthropic). Relis `install.sh` ou lance-le avec `--essai` avant de l'installer.
+> Projet imaginé, dirigé et utilisé au quotidien par Caleb (dans sa version personnelle). Le code a
+> été écrit en grande partie par Claude (IA d'Anthropic). Relis `install.sh` ou lance-le avec
+> `--essai` avant de l'installer.
 >
 > Projet personnel, sans lien avec l'équipe d'Hyprland.
 
