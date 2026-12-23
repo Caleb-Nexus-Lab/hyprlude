@@ -1,0 +1,89 @@
+# hyprland-fr
+
+Un bureau **Hyprland en français, prêt à l'emploi**, pour essayer sans tout configurer soi-même
+et sans abandonner son bureau actuel.
+
+> Projet personnel, partagé tel quel : pas de garantie ni de support assuré.
+
+## Ce que tu obtiens
+
+- Une barre, un centre de contrôle, un lanceur et un écran de verrouillage assortis, en français.
+- Des **couleurs tirées du fond d'écran** : barre, menus, terminal et applis GTK et Qt suivent.
+- Une appli **Paramètres** (Super+I) : Wi-Fi, Bluetooth, son, écrans, clavier, raccourcis…
+- Les claviers francophones : AZERTY, AFNOR, BÉPO, belge, suisse romand, canadien.
+- Une fenêtre d'aide avec les raccourcis essentiels (Super+F1), ouverte au premier démarrage.
+
+## Prérequis
+
+- **Arch Linux** à jour, ou un dérivé proche comme EndeavourOS (non testé pour l'instant).
+- Une carte graphique **Intel ou AMD**. NVIDIA n'est pas testé.
+- **NetworkManager** pour le menu Wi-Fi (c'est le cas par défaut avec GNOME ou KDE).
+
+## Installer
+
+```bash
+sudo pacman -S --needed git
+git clone ADRESSE_DU_DEPOT ~/hyprland-fr
+~/hyprland-fr/install.sh --essai   # montre tout ce qui serait fait, sans rien changer
+~/hyprland-fr/install.sh
+```
+
+Déconnecte-toi, puis choisis **Hyprland** à l'écran de connexion. Pour revenir à ton ancien
+bureau : Super+M, puis choisis-le au même endroit.
+
+### Ce que l'installation change
+
+| Quoi | Détail |
+|---|---|
+| Paquets | Dépôts officiels seulement, rien de l'AUR. Le système est mis à jour au passage |
+| `~/.config` | Des liens vers ce dossier. Tes fichiers sont renommés en `.avant-hyprland-fr` |
+| Applis GTK | Thème sombre, icônes Papirus, police Inter : **visible aussi dans GNOME** |
+| Services | Bluetooth et profils d'énergie, s'ils ne sont pas déjà actifs |
+| Écran de connexion | Aucun changement s'il y en a un ; sinon, SDDM est proposé |
+
+Le pare-feu, les mots de passe et le démarrage ne sont pas touchés.
+
+## Les raccourcis à connaître
+
+Super est la touche avec le logo Windows.
+
+| Raccourci | Action |
+|---|---|
+| Super+R | Chercher une application |
+| Super+Entrée | Terminal |
+| Super+F | Fichiers |
+| Super+Q | Fermer la fenêtre |
+| Super+↑ / ↓ | Bureau précédent / suivant |
+| Super+W | Changer de fond et de couleurs |
+| Super+Maj+S | Capture d'écran |
+| Super+I | Paramètres |
+| Super+M | Se déconnecter |
+| Super+F1 | Tous les raccourcis essentiels |
+
+## Personnaliser
+
+La plupart des réglages sont dans l'appli Paramètres. Pour le reste, mets tes fichiers dans
+[`perso/`](perso/LISEZMOI.md) : les mises à jour n'y touchent jamais. Tes fonds d'écran vont dans
+le dossier `Fonds` de tes images.
+
+## Mettre à jour, désinstaller
+
+```bash
+~/hyprland-fr/scripts/mettre-a-jour.sh   # garde tes réglages
+~/hyprland-fr/desinstaller.sh            # remet tes anciens fichiers et réglages
+```
+
+La désinstallation propose aussi de retirer les paquets ajoutés, avec ta confirmation.
+
+## Vie privée
+
+La météo de l'écran de verrouillage est **désactivée** tant que tu n'indiques pas de ville. Si tu
+le fais, le nom de la ville est envoyé à [wttr.in](https://wttr.in). Rien d'autre n'est envoyé.
+
+## Tester dans une VM
+
+`tests/vm.sh` crée une machine virtuelle Arch jetable (QEMU/KVM, sans sudo).
+
+## Licence
+
+[MIT](LICENSE).

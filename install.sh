@@ -84,11 +84,13 @@ DISPOS=("fr:|France (AZERTY)" "fr:oss|France (AZERTY, plus de caractères avec A
         "fr:afnor|France (AZERTY AFNOR)" "fr:bepo|France (BÉPO)" "fr:bepo_afnor|France (BÉPO AFNOR)"
         "be:|Belgique (AZERTY)" "ch:fr|Suisse romande (QWERTZ)" "ca:|Canada (français, QWERTY)"
         "ca:multix|Canada (multilingue, CSA)" "us:intl|États-Unis (international)" "us:|États-Unis (QWERTY)")
-clavier_actuel() {   # d'après la configuration X11, sinon celle de la console
-    local l v k
-    l=$(localectl status 2>/dev/null | sed -n 's/^ *X11 Layout: *//p' | cut -d, -f1)
-    v=$(localectl status 2>/dev/null | sed -n 's/^ *X11 Variant: *//p' | cut -d, -f1)
-    if [[ -n $l && $l != "(unset)" ]]; then echo "$l:$v"; return; fi
+clavier_x11() {   # « disposition:variante » de X11 (utilisée par SDDM), ou rien
+    localectl status 2>/dev/null | awk -F': *' '/X11 Layout/ {l=$2} /X11 Variant/ {v=$2}
+        END { sub(/,.*/, "", l); sub(/,.*/, "", v); if (l != "" && l != "(unset)") print l ":" v }'
+}
+clavier_actuel() {   # d'après X11, sinon la console
+    local x k
+    x=$(clavier_x11); [[ -n $x ]] && { echo "$x"; return; }
     k=$(sed -n 's/^KEYMAP=//p' /etc/vconsole.conf 2>/dev/null | tr -d '"')
     case $k in
         fr-bepo*) echo fr:bepo ;; fr_CH*) echo ch:fr ;; be-*) echo be: ;; cf) echo ca: ;; *) echo fr: ;;
@@ -136,7 +138,10 @@ else ok "tous présents"; fi
 if locale -a 2>/dev/null | grep -qix 'fr_FR\.utf-\?8'; then ok "français disponible"
 else
     run sudo sed -i 's/^#\s*\(fr_FR\.UTF-8 UTF-8\)/\1/' /etc/locale.gen
+    # Images minimales : la ligne n'existe pas du tout
+    grep -qs '^fr_FR\.UTF-8 UTF-8' /etc/locale.gen || run sudo sh -c 'echo "fr_FR.UTF-8 UTF-8" >> /etc/locale.gen'
     run sudo locale-gen
+    ((ESSAI)) || locale -a | grep -qix 'fr_FR\.utf-\?8' || die "fr_FR.UTF-8 n'a pas pu être générée"
     ok "français ajouté aux langues du système (langue par défaut inchangée)"
 fi
 
@@ -202,6 +207,8 @@ if ! compgen -G "$images/Fonds/*.[jJpPwW][pPnNeE]*[gGpP]" >/dev/null; then
     ok "fonds d'écran d'Hyprland copiés dans ${images/#$HOME/\~}/Fonds (ajoute les tiens)"
 fi
 
+run bash "$RACINE/scripts/wallpaper.sh" preparer && ok "couleurs du bureau générées depuis le fond d'écran"
+
 # --- 5. Services ----------------------------------------------------------------------------
 info "Services"
 activer() {   # activer <service> : seulement s'il ne l'est pas déjà, et noté pour la désinstallation
@@ -224,7 +231,8 @@ elif [[ -n $CONNEXION ]] || question "Aucun écran de connexion. Installer SDDM 
     pacman -Q sddm &>/dev/null || noter paquets sddm
     run sudo pacman -S "${options[@]}" sddm
     # Sans cela, SDDM serait en QWERTY : mot de passe refusé sans explication
-    if ! localectl status 2>/dev/null | grep -qE 'X11 Layout: *[a-z]'; then
+    if [[ $(clavier_x11) != "$CLAVIER" ]]; then
+        noter clavier-x11 "$(clavier_x11)"
         run sudo localectl --no-convert set-x11-keymap "${CLAVIER%%:*}" "" "${CLAVIER#*:}"
     fi
     run sudo systemctl enable sddm.service; noter services sddm.service

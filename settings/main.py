@@ -17,21 +17,10 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 
+from common import charger_css  # noqa: E402
 from panels import PANELS  # noqa: E402
 
 APP_ID = "dev.hyprlandfr.Settings"
-CSS = """
-.keycap {
-    background: alpha(currentColor, 0.08);
-    border: 1px solid alpha(currentColor, 0.15);
-    border-bottom-width: 2px;
-    border-radius: 6px;
-    padding: 2px 8px;
-    font-size: 0.9em;
-    font-weight: bold;
-    min-width: 16px;
-}
-"""
 
 
 class Window(Adw.ApplicationWindow):
@@ -129,11 +118,7 @@ class App(Adw.Application):
     def do_command_line(self, cmdline):
         args = cmdline.get_arguments()[1:]
         if self.win is None:
-            from gi.repository import Gdk
-            prov = Gtk.CssProvider()
-            prov.load_from_string(CSS)
-            Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), prov,
-                                                      Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+            charger_css()
             self.win = Window(self)
             self.win.show(args[0] if args else "reseau")
         elif args:

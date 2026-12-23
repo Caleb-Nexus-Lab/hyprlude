@@ -5,7 +5,7 @@ import shlex
 import subprocess
 import threading
 
-from gi.repository import Adw, GLib, Gtk, Pango
+from gi.repository import Adw, Gdk, GLib, Gtk, Pango
 
 HOME = os.path.expanduser("~")
 RACINE = os.path.join(HOME, "hyprland-fr")
@@ -254,3 +254,25 @@ def toast(widget, text):
 
 def shell_quote(s):
     return shlex.quote(s)
+
+
+# --- Style des touches (raccourcis, fenêtre d'accueil) -------------------------------
+CSS = """
+.keycap {
+    background: alpha(currentColor, 0.08);
+    border: 1px solid alpha(currentColor, 0.15);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 0.9em;
+    font-weight: bold;
+    min-width: 16px;
+}
+"""
+
+
+def charger_css():
+    prov = Gtk.CssProvider()
+    prov.load_from_string(CSS)
+    Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), prov,
+                                              Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)

@@ -45,6 +45,11 @@ if [[ -f $ETAT/gsettings ]]; then
     echo "    ✓ thème, icônes, curseur et polices d'avant remis"
 fi
 
+if [[ -s $ETAT/clavier-x11 ]]; then
+    x=$(head -n1 "$ETAT/clavier-x11")
+    [[ -n $x ]] && run sudo localectl --no-convert set-x11-keymap "${x%%:*}" "" "${x#*:}" && echo "    ✓ clavier de l'écran de connexion remis ($x)"
+fi
+
 if [[ -s $ETAT/services ]]; then
     echo "    Services activés par l'installation : $(sort -u "$ETAT/services" | xargs)"
     if question "Les désactiver au prochain démarrage ? (SDDM : tu n'auras plus d'écran de connexion)"; then

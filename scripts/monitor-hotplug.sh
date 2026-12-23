@@ -15,6 +15,8 @@ case "$event" in
         sleep 1   # laisser Hyprland configurer l'écran
         ~/hyprland-fr/scripts/wallpaper.sh restore "$name" >/dev/null 2>&1
         from_menu && exit 0
+        # Écran présent dès l'ouverture de la session : rien à annoncer
+        age=$(ps -o etimes= -p "$(pgrep -xo Hyprland)" 2>/dev/null); [ "${age:-99}" -lt 15 ] && exit 0
         desc=$(hyprctl monitors all -j | python3 -c "
 import json, sys
 for m in json.load(sys.stdin):

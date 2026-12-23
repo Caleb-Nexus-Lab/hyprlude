@@ -10,6 +10,7 @@
 #   wallpaper.sh restore [écran] réaffiche le fond actuel (ex. sur un écran qui vient d'être branché)
 #   wallpaper.sh loop          change de fond toutes les INTERVAL secondes (lancé par Hyprland)
 #   wallpaper.sh anime <on|off|toggle|status>  fonds animés (vidéos de ANIM_DIR, mpvpaper)
+#   wallpaper.sh preparer      choisit un premier fond et génère les couleurs, sans rien afficher (install.sh)
 #   wallpaper.sh power         applique le fond selon l'alimentation (lancé par power-watch)
 # =============================================================================
 
@@ -167,6 +168,9 @@ case "$1" in
         fi ;;
     next)     next "$2" ;;
     recolor)  img=$(cat "$CURRENT" 2>/dev/null); [ -f "$img" ] && recolor "$img" ;;
+    preparer) # install.sh, hors session : premier fond + palette, pour que tout ait ses couleurs au 1er démarrage
+              img=$(cat "$CURRENT" 2>/dev/null); [ -f "$img" ] || img=$(pick_random) || exit 1
+              echo "$img" > "$CURRENT"; ln -sfn "$img" "$STATE_DIR/fond-actuel"; recolor "$img" ;;
     restore)  img=$(cat "$CURRENT" 2>/dev/null); [ -f "$img" ] || exit 0
               ensure_daemon || exit 1
               awww img "$img" ${2:+--outputs "$2"} --transition-type fade --transition-duration 1 ;;
@@ -216,5 +220,5 @@ case "$1" in
             sleep "$INTERVAL" 9>&-
             load_conf; [ "$AUTO" = 0 ] || next 9>&-
         done ;;
-    *)  sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+    *)  sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac
