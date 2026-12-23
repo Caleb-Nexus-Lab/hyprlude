@@ -1,9 +1,14 @@
 # Hyprlude
 
-Un prélude à Hyprland : un bureau **Hyprland en français, prêt à l'emploi**, pour essayer sans tout configurer soi-même
-et sans abandonner son bureau actuel.
+Un prélude à Hyprland : un bureau **Hyprland en français, prêt à l'emploi**, pour essayer sans
+tout configurer soi-même et sans abandonner son bureau actuel.
 
-> Projet personnel, partagé tel quel : pas de garantie ni de support assuré.
+![Le bureau et le centre de contrôle](captures/centre.jpg)
+
+> **Projet jeune**, partagé tel quel, sans garantie. Il n'a été testé qu'en machine virtuelle : si tu
+> l'essaies sur un vrai PC, ton retour est le bienvenu dans les *Issues*, même si tout va bien.
+>
+> Projet personnel, sans lien avec l'équipe d'Hyprland.
 
 ## Ce que tu obtiens
 
@@ -12,6 +17,10 @@ et sans abandonner son bureau actuel.
 - Une appli **Paramètres** (Super+I) : Wi-Fi, Bluetooth, son, écrans, clavier, raccourcis…
 - Les claviers francophones : AZERTY, AFNOR, BÉPO, belge, suisse romand, canadien.
 - Une fenêtre d'aide avec les raccourcis essentiels (Super+F1), ouverte au premier démarrage.
+
+| Lanceur et fenêtres en mosaïque | Paramètres | Verrouillage |
+|---|---|---|
+| ![Lanceur](captures/lanceur.jpg) | ![Paramètres](captures/parametres.jpg) | ![Verrouillage](captures/verrou.jpg) |
 
 ## Prérequis
 
@@ -25,7 +34,7 @@ et sans abandonner son bureau actuel.
 
 ```bash
 sudo pacman -S --needed git
-git clone ADRESSE_DU_DEPOT ~/hyprlude
+git clone https://github.com/Caleb-Nexus-Lab/hyprlude.git ~/hyprlude
 ~/hyprlude/install.sh --essai   # montre tout ce qui serait fait, sans rien changer
 ~/hyprlude/install.sh
 ```
@@ -80,7 +89,9 @@ La désinstallation propose aussi de retirer les paquets ajoutés, avec ta confi
 ## Vie privée
 
 La météo de l'écran de verrouillage est **désactivée** tant que tu n'indiques pas de ville. Si tu
-le fais, le nom de la ville est envoyé à [wttr.in](https://wttr.in). Rien d'autre n'est envoyé.
+le fais, le nom de la ville est envoyé à [wttr.in](https://wttr.in). Quand tu
+écoutes de la musique en ligne, l'écran de verrouillage télécharge la pochette à l'adresse donnée
+par ton lecteur. Hyprlude ne contient ni statistiques ni télémétrie.
 
 ## Tester dans une VM
 
@@ -88,4 +99,4 @@ le fais, le nom de la ville est envoyé à [wttr.in](https://wttr.in). Rien d'au
 
 ## Licence
 
-[MIT](LICENSE).
+[MIT](LICENSE). Les fonds d'écran visibles sur les captures sont ceux fournis avec Hyprland.
