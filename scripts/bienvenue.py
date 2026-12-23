@@ -14,7 +14,7 @@ from gi.repository import Adw, Gdk, Gtk  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 sys.path.insert(0, os.path.join(RACINE, "settings"))
-from common import charger_css, hyprctl_json  # noqa: E402
+from common import charger_css, hyprctl_json, taille_fenetre  # noqa: E402
 from panels.shortcuts import bind_parts, keycaps  # noqa: E402
 
 # (description du raccourci dans hyprland.lua, explication affichée)
@@ -46,7 +46,8 @@ ESSENTIELS = [
 def activer(app):
     charger_css()
     binds = {b.get("description"): b for b in hyprctl_json("binds") or []}
-    fen = Adw.ApplicationWindow(application=app, title="Bienvenue", default_width=680, default_height=780)
+    fen = Adw.ApplicationWindow(application=app, title="Bienvenue")
+    fen.set_default_size(*taille_fenetre(680, 780))
     page = Adw.PreferencesPage()
 
     tete = Adw.PreferencesGroup()
@@ -87,6 +88,6 @@ def activer(app):
     fini.grab_focus()
 
 
-app = Adw.Application(application_id="dev.hyprlandfr.Bienvenue")
+app = Adw.Application(application_id="dev.hyprlude.Bienvenue")
 app.connect("activate", activer)
 sys.exit(app.run([]))

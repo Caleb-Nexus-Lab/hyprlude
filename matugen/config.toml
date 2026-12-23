@@ -1,67 +1,67 @@
 # matugen : génère les couleurs de tout le bureau à partir du fond d'écran
-# Lancé par ~/hyprland-fr/scripts/wallpaper.sh
+# Lancé par ~/hyprlude/scripts/wallpaper.sh
 [config]
 
 [templates.waybar]
-input_path  = '~/hyprland-fr/matugen/templates/colors.css'
-output_path = '~/hyprland-fr/waybar/colors.css'
+input_path  = '~/hyprlude/matugen/templates/colors.css'
+output_path = '~/hyprlude/waybar/colors.css'
 # waybar recharge son style tout seul (reload_style_on_change)
 
 [templates.swaync-roles]
-input_path  = '~/hyprland-fr/matugen/templates/colors.css'
-output_path = '~/hyprland-fr/swaync/colors.css'
+input_path  = '~/hyprlude/matugen/templates/colors.css'
+output_path = '~/hyprlude/swaync/colors.css'
 
 [templates.swayosd]
-input_path  = '~/hyprland-fr/matugen/templates/colors.css'
-output_path = '~/hyprland-fr/swayosd/colors.css'
+input_path  = '~/hyprlude/matugen/templates/colors.css'
+output_path = '~/hyprlude/swayosd/colors.css'
 # swayosd ne relit pas son style : relancé par le script (sans hériter de matugen)
-post_hook   = '~/hyprland-fr/scripts/swayosd-restart.sh'
+post_hook   = '~/hyprlude/scripts/swayosd-restart.sh'
 
 [templates.qt6ct]
-input_path  = '~/hyprland-fr/matugen/templates/qt6ct-colors.conf'
-output_path = '~/hyprland-fr/qt6ct/colors/matugen.conf'
+input_path  = '~/hyprlude/matugen/templates/qt6ct-colors.conf'
+output_path = '~/hyprlude/qt6ct/colors/matugen.conf'
 # qt6ct surveille qt6ct.conf (pas la palette) : le toucher fait relire les couleurs aux applis Qt
 post_hook   = 'touch ~/.config/qt6ct/qt6ct.conf 2>/dev/null || true'
 
 [templates.swaync]
-input_path  = '~/hyprland-fr/matugen/templates/swaync-colors.css'
-output_path = '~/hyprland-fr/swaync/vars.css'
+input_path  = '~/hyprlude/matugen/templates/swaync-colors.css'
+output_path = '~/hyprlude/swaync/vars.css'
 # swaync-client attend sans fin si swaync ne tourne pas (installation, autre bureau)
 post_hook   = 'pgrep -x swaync >/dev/null && timeout 5 swaync-client -rs >/dev/null 2>&1 || true'
 
 [templates.wofi]
-input_path  = '~/hyprland-fr/matugen/templates/wofi.css'
-output_path = '~/hyprland-fr/wofi/style.css'
+input_path  = '~/hyprlude/matugen/templates/wofi.css'
+output_path = '~/hyprlude/wofi/style.css'
 
 [templates.hyprlock]
-input_path  = '~/hyprland-fr/matugen/templates/hyprlock-colors.conf'
-output_path = '~/hyprland-fr/hypr/hyprlock-colors.conf'
+input_path  = '~/hyprlude/matugen/templates/hyprlock-colors.conf'
+output_path = '~/hyprlude/hypr/hyprlock-colors.conf'
 
 [templates.hyprland]
-input_path  = '~/hyprland-fr/matugen/templates/hypr-colors.lua'
-output_path = '~/hyprland-fr/hypr/colors.lua'
+input_path  = '~/hyprlude/matugen/templates/hypr-colors.lua'
+output_path = '~/hyprlude/hypr/colors.lua'
 post_hook   = 'hyprctl reload >/dev/null 2>&1 || true'
 
 [templates.kitty]
-input_path  = '~/hyprland-fr/matugen/templates/kitty-colors.conf'
-output_path = '~/hyprland-fr/kitty/colors.conf'
+input_path  = '~/hyprlude/matugen/templates/kitty-colors.conf'
+output_path = '~/hyprlude/kitty/colors.conf'
 post_hook   = 'pkill -USR1 -x kitty || true'
 
 [templates.gtk3]
-input_path  = '~/hyprland-fr/matugen/templates/gtk.css'
-output_path = '~/hyprland-fr/gtk/gtk3.css'
+input_path  = '~/hyprlude/matugen/templates/gtk.css'
+output_path = '~/hyprlude/gtk/gtk3.css'
 
 [templates.gtk4]
-input_path  = '~/hyprland-fr/matugen/templates/gtk4.css'
-output_path = '~/hyprland-fr/gtk/gtk4.css'
+input_path  = '~/hyprlude/matugen/templates/gtk4.css'
+output_path = '~/hyprlude/gtk/gtk4.css'
 # GTK ne relit son CSS qu'au changement de thème : on bascule clair -> sombre pour forcer le rechargement
 post_hook   = 'gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3 && gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark'
 
 [templates.zathura]
-input_path  = '~/hyprland-fr/matugen/templates/zathura-colors'
-output_path = '~/hyprland-fr/zathura/colors'
+input_path  = '~/hyprlude/matugen/templates/zathura-colors'
+output_path = '~/hyprlude/zathura/colors'
 
 [templates.imv]
-input_path  = '~/hyprland-fr/matugen/templates/imv-config'
-output_path = '~/hyprland-fr/imv/config'
+input_path  = '~/hyprlude/matugen/templates/imv-config'
+output_path = '~/hyprlude/imv/config'
 

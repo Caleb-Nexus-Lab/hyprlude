@@ -5,7 +5,7 @@
 
 Affiche la valeur saisie sur la sortie standard (code 0), rien et code 1 si annulé.
 wofi ne convient pas ici : son texte d'aide disparaît dès que le champ a le focus.
-Fenêtre flottante et centrée : règle « flottante-saisie-vpn » de hyprland.lua (classe dev.hyprlandfr.vpn-secret).
+Fenêtre flottante et centrée : règle « flottante-saisie-vpn » de hyprland.lua (classe dev.hyprlude.vpn-secret).
 """
 import sys
 
@@ -60,7 +60,7 @@ def activer(app):
     ligne.grab_focus()
 
 
-app = Adw.Application(application_id="dev.hyprlandfr.vpn-secret")
+app = Adw.Application(application_id="dev.hyprlude.vpn-secret")
 app.connect("activate", activer)
 app.run([])
 if resultat is None:

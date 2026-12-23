@@ -13,4 +13,4 @@ title_text = imv — $(basename "$imv_current_file")
 [binds]
 <Shift+Delete> = exec rm "$imv_current_file"; close
 <Ctrl+c> = exec wl-copy --type image/png < "$imv_current_file"
-w = exec ~/hyprland-fr/scripts/wallpaper.sh set "$imv_current_file"
+w = exec ~/hyprlude/scripts/wallpaper.sh set "$imv_current_file"

@@ -16,6 +16,34 @@ hl.monitor({
     scale    = "auto",
 })
 
+-- Échelle calculée pour chaque écran sans réglage enregistré (echelle.lua). Refait ici, pendant la
+-- lecture de la config, pour qu'un « hyprctl reload » ne repasse pas par une autre échelle.
+dofile(os.getenv("HOME") .. "/.config/hypr/echelle.lua")
+local echelles = {}                       -- nom -> échelle déjà appliquée
+
+local function ecran_enregistre(m)        -- réglé dans Paramètres → Écrans
+    local f = io.open(os.getenv("HOME") .. "/.config/hypr/monitors-saved.json")
+    if not f then return false end
+    local t = f:read("a"); f:close()
+    return t:find('"' .. m.name .. '"', 1, true) ~= nil
+        or (m.description or "") ~= "" and t:find('"desc:' .. m.description .. '"', 1, true) ~= nil
+end
+
+function ajuster_echelles()
+    for _, m in ipairs(hl.get_monitors()) do
+        -- Virtual-* : machine virtuelle, gérée à la fin de hyprland.lua
+        if not echelles[m.name] and not m.name:match("^Virtual") and not ecran_enregistre(m) and m.width > 0 then
+            echelles[m.name] = echelle_ideale(m.width, m.height, m.physical_width, m.physical_height)
+            hl.monitor({ output = m.name, mode = "preferred", position = "auto-right", scale = echelles[m.name] })
+        end
+    end
+end
+function echelle_de(nom) return echelles[nom] or "auto" end    -- pour le menu Super+P
+ajuster_echelles()
+for _, evenement in ipairs({ "hyprland.start", "monitor.added" }) do
+    hl.on(evenement, function() ajuster_echelles() end)
+end
+
 -- Exemple pour un écran que tu branches souvent (repéré par sa description,
 -- voir « hyprctl monitors » ; marche quel que soit le port utilisé) :
 -- hl.monitor({

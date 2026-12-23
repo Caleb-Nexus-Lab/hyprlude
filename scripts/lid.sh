@@ -17,5 +17,5 @@ print(sum(1 for m in json.load(sys.stdin) if m['name'] != '$internal'))")
 
 case "$1" in
     close) [ "$active_externals" -gt 0 ] && hyprctl eval "hl.monitor({ output = \"$internal\", disabled = true })" >/dev/null ;;
-    open)  hyprctl reload >/dev/null; sleep 0.5; ~/hyprland-fr/scripts/wallpaper.sh restore >/dev/null 2>&1 ;;
+    open)  hyprctl reload >/dev/null; sleep 0.5; ~/hyprlude/scripts/wallpaper.sh restore >/dev/null 2>&1 ;;
 esac

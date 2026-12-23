@@ -17,13 +17,13 @@ bordure() {
     hyprctl eval "bordure_animee($secteur)" >/dev/null 2>&1
 }
 
-"$HOME/hyprland-fr/scripts/wallpaper.sh" power 9>&-
+"$HOME/hyprlude/scripts/wallpaper.sh" power 9>&-
 bordure
 udevadm monitor --kernel --subsystem-match=power_supply 9>&- | while read -r line; do
     case $line in *change*)
         sleep 1     # laisser /sys se mettre à jour ; plusieurs événements arrivent d'un coup
         while read -r -t 0.5 _; do :; done
-        "$HOME/hyprland-fr/scripts/wallpaper.sh" power 9>&-
+        "$HOME/hyprlude/scripts/wallpaper.sh" power 9>&-
         bordure ;;
     esac
 done

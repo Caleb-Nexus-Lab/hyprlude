@@ -33,15 +33,15 @@ ANIM_DIR="$WALL_DIR/Animés"  # .mp4 .webm .mkv .mov .gif
 # puis par hypr/wallpaper.local.conf (réglages de CETTE machine, hors git, écrits par l'appli
 # Paramètres et par « wallpaper.sh anime »)
 # (écrit par l'appli Paramètres, panneau Apparence)
-CONF="$HOME/hyprland-fr/hypr/wallpaper.conf"
-CONF_LOCAL="$HOME/hyprland-fr/hypr/wallpaper.local.conf"
+CONF="$HOME/hyprlude/hypr/wallpaper.conf"
+CONF_LOCAL="$HOME/hyprlude/hypr/wallpaper.local.conf"
 load_conf() { [ -f "$CONF" ] && . "$CONF"; [ -f "$CONF_LOCAL" ] && . "$CONF_LOCAL"; return 0; }
 load_conf
 
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper"
 CURRENT="$STATE_DIR/current"
 LAST_RECOLOR="$STATE_DIR/last-recolor"
-MATUGEN_CONFIG="$HOME/hyprland-fr/matugen/config.toml"
+MATUGEN_CONFIG="$HOME/hyprlude/matugen/config.toml"
 mkdir -p "$STATE_DIR"
 
 log() { echo "[wallpaper] $*" >&2; }

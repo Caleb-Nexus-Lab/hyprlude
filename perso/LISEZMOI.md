@@ -17,3 +17,6 @@ hl.on("hyprland.start", function() hl.exec_cmd("discord") end)
 ```
 
 Supprimer `meteo` coupe la météo : aucune requête n'est alors envoyée.
+
+Pour un écran (définition, échelle, position), passe plutôt par **Paramètres → Écrans** : ces
+réglages-là sont prioritaires sur l'échelle calculée au branchement.

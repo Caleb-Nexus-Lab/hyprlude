@@ -28,7 +28,7 @@ print(f\"{m[0]['width']}x{m[0]['height']}@{m[0]['scale']:g}\" if m else '')")
         hyprctl eval "hl.monitor({ output = \"$out\", mode = \"${w}x${h}\", position = \"0x0\", scale = $scale })" >/dev/null
         # awww garde l'image à l'ancienne taille (fond réduit à un coin après un changement
         # d'échelle, logo Hyprland autour) : réafficher le fond actuel
-        sleep 0.5; ~/hyprland-fr/scripts/wallpaper.sh restore "$out" >/dev/null 2>&1
+        sleep 0.5; ~/hyprlude/scripts/wallpaper.sh restore "$out" >/dev/null 2>&1
     done
 }
 

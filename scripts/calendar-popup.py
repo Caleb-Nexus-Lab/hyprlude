@@ -26,7 +26,7 @@ from gi.repository import Gtk4LayerShell as LayerShell  # noqa: E402
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
         "août", "septembre", "octobre", "novembre", "décembre"]
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
-COLORS = os.path.expanduser("~/hyprland-fr/waybar/colors.css")
+COLORS = os.path.expanduser("~/hyprlude/waybar/colors.css")
 FALLBACK_COLORS = """
 @define-color bg #1a1b26; @define-color bg_alt #1f2335; @define-color bg_hi #292e42;
 @define-color bg_hi2 #3b4261; @define-color border #3b4261; @define-color muted #565f89;
@@ -430,7 +430,7 @@ class Backdrop(Gtk.Window):
 
 class App(Gtk.Application):
     def __init__(self):
-        super().__init__(application_id="dev.hyprlandfr.CalendarPopup")
+        super().__init__(application_id="dev.hyprlude.CalendarPopup")
         self.win = None
 
     def do_activate(self):

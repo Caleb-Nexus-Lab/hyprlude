@@ -29,9 +29,9 @@ case "$item:$action" in
     powersaver:set)     [ "$want" = true ] && powerprofilesctl set power-saver || powerprofilesctl set balanced ;;
 
     # fond animé (vidéo) : à couper pour économiser la batterie
-    anime:status)       "$HOME/hyprland-fr/scripts/wallpaper.sh" anime status ;;
+    anime:status)       "$HOME/hyprlude/scripts/wallpaper.sh" anime status ;;
     anime:set)          [ "$want" = true ] && a=on || a=off
-                        setsid -f "$HOME/hyprland-fr/scripts/wallpaper.sh" anime "$a" >/dev/null 2>&1 ;;
+                        setsid -f "$HOME/hyprlude/scripts/wallpaper.sh" anime "$a" >/dev/null 2>&1 ;;
 
     *) echo "usage: $0 <wifi|bluetooth|nightlight|powersaver|anime> <status|set>" >&2; exit 1 ;;
 esac

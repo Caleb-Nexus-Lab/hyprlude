@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # =============================================================================
-# desinstaller.sh — remet la configuration d'avant hyprland-fr
+# desinstaller.sh — remet la configuration d'avant hyprlude
 #
 #   desinstaller.sh            retire les liens, remet les anciens fichiers et réglages
 #   desinstaller.sh --essai    montre ce qui serait fait
 #   desinstaller.sh --oui      sans questions (les paquets sont gardés)
-# Le dossier ~/hyprland-fr et tes fonds d'écran ne sont pas supprimés.
+# Le dossier ~/hyprlude et tes fonds d'écran ne sont pas supprimés.
 # À lancer de préférence depuis ton autre bureau.
 # =============================================================================
 set -euo pipefail
 RACINE=$(dirname "$(realpath "$0")")
-ETAT=${XDG_STATE_HOME:-$HOME/.local/state}/hyprland-fr
+ETAT=${XDG_STATE_HOME:-$HOME/.local/state}/hyprlude
 ESSAI=0; OUI=0
 for a in "$@"; do case $a in --essai) ESSAI=1 ;; --oui) OUI=1 ;; *) echo "option inconnue : $a" >&2; exit 1 ;; esac; done
 run() { if ((ESSAI)); then printf '    + %s\n' "$*"; else "$@"; fi; }
@@ -18,7 +18,7 @@ question() { local r; ((OUI || ESSAI)) && return 1; read -rp "    $1 [o/N] " r; 
 
 [[ $EUID -ne 0 ]] || { echo "à lancer en utilisateur normal" >&2; exit 1; }
 [[ -d $ETAT ]] || { echo "Rien à désinstaller ($ETAT absent)."; exit 0; }
-if ! ((OUI || ESSAI)); then question "Désinstaller hyprland-fr et remettre ta configuration d'avant ?" || exit 0; fi
+if ! ((OUI || ESSAI)); then question "Désinstaller hyprlude et remettre ta configuration d'avant ?" || exit 0; fi
 
 remettre() {   # remettre <chemin> <sauvegarde ou vide>
     [[ -n $2 && ( -e $2 || -L $2 ) ]] || return 0

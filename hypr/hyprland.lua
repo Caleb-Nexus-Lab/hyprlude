@@ -1,5 +1,5 @@
 -- =============================================================================
--- hyprland-fr : configuration principale d'Hyprland (Lua, Hyprland ≥ 0.57)
+-- hyprlude : configuration principale d'Hyprland (Lua, Hyprland ≥ 0.57)
 -- Tes réglages à toi : perso/hyprland.lua (chargé en dernier, jamais écrasé).
 -- Documentation : https://wiki.hypr.land/configuring/
 -- =============================================================================
@@ -13,10 +13,10 @@ dofile(os.getenv("HOME") .. "/.config/hypr/monitors.lua")
 
 -- Branchement / débranchement d'un écran : fond d'écran + notification (+ menu Super+P)
 hl.on("monitor.added", function(m)
-    hl.exec_cmd("~/hyprland-fr/scripts/monitor-hotplug.sh added " .. m.name)
+    hl.exec_cmd("~/hyprlude/scripts/monitor-hotplug.sh added " .. m.name)
 end)
 hl.on("monitor.removed", function(m)
-    hl.exec_cmd("~/hyprland-fr/scripts/monitor-hotplug.sh removed " .. m.name)
+    hl.exec_cmd("~/hyprlude/scripts/monitor-hotplug.sh removed " .. m.name)
 end)
 
 
@@ -36,11 +36,11 @@ local menu        = "wofi --show drun"
 
 hl.on("hyprland.start", function ()
     -- fond d'écran + génération des couleurs AVANT de lancer la barre et les notifications
-    hl.exec_cmd("~/hyprland-fr/scripts/wallpaper.sh init; waybar & swaync &")
-    hl.exec_cmd("~/hyprland-fr/scripts/wallpaper.sh loop")   -- nouveau fond toutes les 5 min
-    hl.exec_cmd("~/hyprland-fr/scripts/power-watch.sh")     -- fond animé coupé sur batterie
-    hl.exec_cmd("~/hyprland-fr/scripts/battery-alert.sh")   -- alerte batterie faible (20 / 10 / 5 %)
-    hl.exec_cmd("~/hyprland-fr/scripts/bienvenue.sh premiere-fois")   -- fenêtre d'accueil, une seule fois
+    hl.exec_cmd("~/hyprlude/scripts/wallpaper.sh init; waybar & swaync &")
+    hl.exec_cmd("~/hyprlude/scripts/wallpaper.sh loop")   -- nouveau fond toutes les 5 min
+    hl.exec_cmd("~/hyprlude/scripts/power-watch.sh")     -- fond animé coupé sur batterie
+    hl.exec_cmd("~/hyprlude/scripts/battery-alert.sh")   -- alerte batterie faible (20 / 10 / 5 %)
+    hl.exec_cmd("~/hyprlude/scripts/bienvenue.sh premiere-fois")   -- fenêtre d'accueil, une seule fois
     hl.exec_cmd("swayosd-server")
     hl.exec_cmd("udiskie --tray --notify")   -- clés USB : montage auto + icône
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
@@ -331,18 +331,18 @@ bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal), { description = "Ouvrir 
 bind(mainMod .. " + Q", hl.dsp.window.close(), { description = "Fermer la fenêtre" })
 bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"), { description = "Se déconnecter" })
 bind(mainMod .. " + F", hl.dsp.exec_cmd(fileManager), { description = "Gestionnaire de fichiers" })
-bind(mainMod .. " + Escape", hl.dsp.exec_cmd("~/hyprland-fr/scripts/lock.sh"), { description = "Verrouiller l'écran" })  -- verrouiller
-bind(mainMod .. " + W", hl.dsp.exec_cmd("~/hyprland-fr/scripts/wallpaper.sh next --color"), { description = "Fond d'écran suivant" })       -- fond suivant
-bind(mainMod .. " + P", hl.dsp.exec_cmd("~/hyprland-fr/scripts/display-menu.sh"), { description = "Menu d'affichage (écrans)" })                  -- menu affichage
-bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/hyprland-fr/scripts/screenshot.sh area"), { description = "Capture d'une zone de l'écran" })       -- capture d'une zone
-bind(mainMod .. " + I", hl.dsp.exec_cmd("~/hyprland-fr/scripts/settings.sh"), { description = "Paramètres" })
-bind(mainMod .. " + F1", hl.dsp.exec_cmd("~/hyprland-fr/scripts/bienvenue.sh"), { description = "Aide : les raccourcis essentiels" })
-bind(mainMod .. " + V", hl.dsp.exec_cmd("~/hyprland-fr/scripts/clipboard.sh"), { description = "Historique du presse-papier" })                     -- historique presse-papier
+bind(mainMod .. " + Escape", hl.dsp.exec_cmd("~/hyprlude/scripts/lock.sh"), { description = "Verrouiller l'écran" })  -- verrouiller
+bind(mainMod .. " + W", hl.dsp.exec_cmd("~/hyprlude/scripts/wallpaper.sh next --color"), { description = "Fond d'écran suivant" })       -- fond suivant
+bind(mainMod .. " + P", hl.dsp.exec_cmd("~/hyprlude/scripts/display-menu.sh"), { description = "Menu d'affichage (écrans)" })                  -- menu affichage
+bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/hyprlude/scripts/screenshot.sh area"), { description = "Capture d'une zone de l'écran" })       -- capture d'une zone
+bind(mainMod .. " + I", hl.dsp.exec_cmd("~/hyprlude/scripts/settings.sh"), { description = "Paramètres" })
+bind(mainMod .. " + F1", hl.dsp.exec_cmd("~/hyprlude/scripts/bienvenue.sh"), { description = "Aide : les raccourcis essentiels" })
+bind(mainMod .. " + V", hl.dsp.exec_cmd("~/hyprlude/scripts/clipboard.sh"), { description = "Historique du presse-papier" })                     -- historique presse-papier
 
 -- Couvercle : écran externe branché -> l'écran intégré s'éteint (sans verrouiller)
-bind("switch:on:Lid Switch",  hl.dsp.exec_cmd("~/hyprland-fr/scripts/lid.sh close"), { locked = true, description = "Couvercle fermé" })
-bind("switch:off:Lid Switch", hl.dsp.exec_cmd("~/hyprland-fr/scripts/lid.sh open"),  { locked = true, description = "Couvercle ouvert" })
-bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("~/hyprland-fr/scripts/wallpaper.sh recolor"), { description = "Recalculer les couleurs depuis le fond" })    -- recalculer la palette
+bind("switch:on:Lid Switch",  hl.dsp.exec_cmd("~/hyprlude/scripts/lid.sh close"), { locked = true, description = "Couvercle fermé" })
+bind("switch:off:Lid Switch", hl.dsp.exec_cmd("~/hyprlude/scripts/lid.sh open"),  { locked = true, description = "Couvercle ouvert" })
+bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("~/hyprlude/scripts/wallpaper.sh recolor"), { description = "Recalculer les couleurs depuis le fond" })    -- recalculer la palette
 bind(mainMod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" }), { description = "Fenêtre flottante / en mosaïque" })   -- fenêtre flottante
 bind(mainMod .. " + R", hl.dsp.exec_cmd(menu), { description = "Lanceur d'applications" })
 bind(mainMod .. " + SHIFT + P", hl.dsp.window.pseudo(), { description = "Pseudo-mosaïque" })   -- pseudo-tiling (dwindle)
@@ -402,7 +402,7 @@ hl.window_rule({
 })
 hl.window_rule({
     name   = "flottante-saisie-vpn",     -- mot de passe / code à usage unique (scripts/vpn-secret.py)
-    match  = { class = "^dev\\.hyprlandfr\\.vpn-secret$" },
+    match  = { class = "^dev\\.hyprlude\\.vpn-secret$" },
     float  = true,
     center = true,
     opacity = "1.0 override 1.0 override",   -- verre : le texte de la fenêtre derrière gênait la lecture
@@ -426,7 +426,7 @@ hl.window_rule({
 -- Taille choisie par l'appli : boîtes de dialogue, images / vidéos, Paramètres.
 hl.window_rule({
     name   = "flottantes",
-    match  = { class = "^(xdg-desktop-portal-gtk|hyprpolkitagent|imv|mpv|dev\\.hyprlandfr\\.(Settings|Bienvenue))$" },
+    match  = { class = "^(xdg-desktop-portal-gtk|hyprpolkitagent|imv|mpv|dev\\.hyprlude\\.(Settings|Bienvenue))$" },
     float  = true,
     center = true,
 })
@@ -537,7 +537,7 @@ hl.config({
 
 -- Écran de la VM à la taille de la fenêtre de l'hôte (s'arrête tout seul hors VM)
 hl.on("hyprland.start", function ()
-    hl.exec_cmd("~/hyprland-fr/scripts/vm-resolution.sh")
+    hl.exec_cmd("~/hyprlude/scripts/vm-resolution.sh")
 end)
 -- Au chargement (et à chaque rechargement), prendre directement la taille annoncée par
 -- l'hôte : sinon un rechargement repasse par le mode d'origine (1280x800) puis le script
@@ -568,14 +568,14 @@ pcall(dofile, os.getenv("HOME") .. "/.config/hypr/settings.lua")
 -- Tes réglages personnels, jamais touchés par les mises à jour (exemples : perso/LISEZMOI.md).
 -- Absent = rien à charger ; une erreur dedans est signalée sans bloquer le bureau.
 do
-    local perso = os.getenv("HOME") .. "/hyprland-fr/perso/hyprland.lua"
+    local perso = os.getenv("HOME") .. "/hyprlude/perso/hyprland.lua"
     local f = io.open(perso)
     if f then
         f:close()
         local ok, err = pcall(dofile, perso)
         if not ok then
             hl.on("hyprland.start", function()
-                hl.exec_cmd("notify-send -u critical 'hyprland-fr' 'Erreur dans perso/hyprland.lua'")
+                hl.exec_cmd("notify-send -u critical 'hyprlude' 'Erreur dans perso/hyprland.lua'")
             end)
             print(err)
         end

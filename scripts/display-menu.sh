@@ -44,7 +44,7 @@ touch "${XDG_RUNTIME_DIR:-/tmp}/display-menu.stamp"
 
 # Applique une règle d'écran à chaud (Lua évalué par Hyprland)
 rule() { hyprctl eval "hl.monitor({ $1 })" >/dev/null; }
-internal_on() { rule "output = \"$internal\", disabled = false, mode = \"preferred\", position = \"0x0\", scale = \"auto\", mirror = \"\""; }
+internal_on() { rule "output = \"$internal\", disabled = false, mode = \"preferred\", position = \"0x0\", scale = echelle_de(\"$internal\"), mirror = \"\""; }
 
 case "$choice" in
     *"à droite"*|*"à gauche"*|*"au-dessus"*)
@@ -55,18 +55,18 @@ case "$choice" in
         esac
         internal_on
         for e in $externals; do
-            rule "output = \"$e\", disabled = false, mode = \"preferred\", position = \"$pos\", scale = \"auto\", mirror = \"\""
+            rule "output = \"$e\", disabled = false, mode = \"preferred\", position = \"$pos\", scale = echelle_de(\"$e\"), mirror = \"\""
         done
         msg="Écran étendu" ;;
     *Dupliquer*)
         internal_on
         for e in $externals; do
-            rule "output = \"$e\", disabled = false, mode = \"preferred\", position = \"auto\", scale = \"auto\", mirror = \"$internal\""
+            rule "output = \"$e\", disabled = false, mode = \"preferred\", position = \"auto\", scale = echelle_de(\"$e\"), mirror = \"$internal\""
         done
         msg="Écran dupliqué" ;;
     *"externe uniquement"*)
         for e in $externals; do
-            rule "output = \"$e\", disabled = false, mode = \"preferred\", position = \"0x0\", scale = \"auto\", mirror = \"\""
+            rule "output = \"$e\", disabled = false, mode = \"preferred\", position = \"0x0\", scale = echelle_de(\"$e\"), mirror = \"\""
         done
         rule "output = \"$internal\", disabled = true"
         msg="Écran externe uniquement" ;;
@@ -79,5 +79,5 @@ case "$choice" in
 esac
 
 sleep 0.5
-~/hyprland-fr/scripts/wallpaper.sh restore >/dev/null 2>&1   # fond d'écran sur les écrans (ré)activés
+~/hyprlude/scripts/wallpaper.sh restore >/dev/null 2>&1   # fond d'écran sur les écrans (ré)activés
 notify "$msg" "Super+P pour changer · réglages permanents : ~/.config/hypr/monitors.lua"

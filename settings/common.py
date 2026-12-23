@@ -8,7 +8,7 @@ import threading
 from gi.repository import Adw, Gdk, GLib, Gtk, Pango
 
 HOME = os.path.expanduser("~")
-RACINE = os.path.join(HOME, "hyprland-fr")
+RACINE = os.path.join(HOME, "hyprlude")
 SCRIPTS = os.path.join(RACINE, "scripts")
 
 
@@ -269,6 +269,13 @@ CSS = """
     min-width: 16px;
 }
 """
+
+
+def taille_fenetre(largeur, hauteur):
+    """Taille voulue, limitée à 80 % du plus petit écran (portables 1366x768)."""
+    ecrans = [m.get_geometry() for m in Gdk.Display.get_default().get_monitors()]
+    return (min([largeur] + [int(g.width * 0.9) for g in ecrans]),
+            min([hauteur] + [int(g.height * 0.8) for g in ecrans]))
 
 
 def charger_css():

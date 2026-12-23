@@ -3,7 +3,7 @@
 # Cache de 30 min dans ~/.cache/lock-weather.json, rafraîchi en arrière-plan (hyprlock
 # n'attend jamais le réseau). Hors ligne : la dernière météo si elle a moins de 6 h, sinon rien.
 # Ville : première ligne de perso/meteo. Pas de ville = pas de météo et aucune requête envoyée.
-ville=${LOCK_WEATHER_CITY:-$(head -n1 "$HOME/hyprland-fr/perso/meteo" 2>/dev/null)}
+ville=${LOCK_WEATHER_CITY:-$(head -n1 "$HOME/hyprlude/perso/meteo" 2>/dev/null)}
 [ -n "$ville" ] || exit 0
 cache=${XDG_CACHE_HOME:-$HOME/.cache}/lock-weather.json
 age() { echo $(( $(date +%s) - $(stat -c %Y "$cache" 2>/dev/null || echo 0) )); }

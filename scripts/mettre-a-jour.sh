@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Met à jour hyprland-fr (pas le système : pour cela, « sudo pacman -Syu »).
+# Met à jour hyprlude (pas le système : pour cela, « sudo pacman -Syu »).
 # Tes réglages sont gardés : appli Paramètres, dossier perso/, barre et notifications.
 set -euo pipefail
 cd "$(dirname "$(realpath "$0")")/.."

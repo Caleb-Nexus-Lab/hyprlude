@@ -10,7 +10,7 @@ choice=$(printf '%s\n' \
     wofi --dmenu --prompt "Session" --cache-file /dev/null --width 260 --height 270 --insensitive)
 
 case "$choice" in
-    *Verrouiller*)    ~/hyprland-fr/scripts/lock.sh ;;
+    *Verrouiller*)    ~/hyprlude/scripts/lock.sh ;;
     *Veille*)         systemctl suspend ;;
     *déconnecter*)    hyprctl dispatch 'hl.dsp.exit()' ;;
     *Redémarrer*)     systemctl reboot ;;

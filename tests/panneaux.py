@@ -31,7 +31,7 @@ def activer(app):
     GLib.timeout_add(1500, app.quit)
 
 
-app = Adw.Application(application_id="dev.hyprlandfr.Test")
+app = Adw.Application(application_id="dev.hyprlude.Test")
 app.connect("activate", activer)
 app.run([])
 sys.exit(bool(echecs))

@@ -17,16 +17,16 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 
-from common import charger_css  # noqa: E402
+from common import charger_css, taille_fenetre  # noqa: E402
 from panels import PANELS  # noqa: E402
 
-APP_ID = "dev.hyprlandfr.Settings"
+APP_ID = "dev.hyprlude.Settings"
 
 
 class Window(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="Paramètres")
-        self.set_default_size(980, 700)
+        self.set_default_size(*taille_fenetre(980, 700))
         self.set_size_request(360, 400)
         self.panels = {}       # id -> instance
         self.pages = {}        # id -> widget construit (à la demande)
@@ -128,5 +128,5 @@ class App(Adw.Application):
 
 
 if __name__ == "__main__":
-    GLib.set_prgname("hyprland-fr-parametres")
+    GLib.set_prgname("hyprlude-parametres")
     sys.exit(App().run(sys.argv))

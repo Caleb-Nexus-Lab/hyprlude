@@ -1,6 +1,6 @@
-# hyprland-fr
+# Hyprlude
 
-Un bureau **Hyprland en français, prêt à l'emploi**, pour essayer sans tout configurer soi-même
+Un prélude à Hyprland : un bureau **Hyprland en français, prêt à l'emploi**, pour essayer sans tout configurer soi-même
 et sans abandonner son bureau actuel.
 
 > Projet personnel, partagé tel quel : pas de garantie ni de support assuré.
@@ -16,6 +16,8 @@ et sans abandonner son bureau actuel.
 ## Prérequis
 
 - **Arch Linux** à jour, ou un dérivé proche comme EndeavourOS (non testé pour l'instant).
+- Un écran d'au moins **1366×768**, jusqu'à la 4K. L'échelle est choisie d'après la taille de
+  l'écran, et se change dans Paramètres → Écrans.
 - Une carte graphique **Intel ou AMD**. NVIDIA n'est pas testé.
 - **NetworkManager** pour le menu Wi-Fi (c'est le cas par défaut avec GNOME ou KDE).
 
@@ -23,9 +25,9 @@ et sans abandonner son bureau actuel.
 
 ```bash
 sudo pacman -S --needed git
-git clone ADRESSE_DU_DEPOT ~/hyprland-fr
-~/hyprland-fr/install.sh --essai   # montre tout ce qui serait fait, sans rien changer
-~/hyprland-fr/install.sh
+git clone ADRESSE_DU_DEPOT ~/hyprlude
+~/hyprlude/install.sh --essai   # montre tout ce qui serait fait, sans rien changer
+~/hyprlude/install.sh
 ```
 
 Déconnecte-toi, puis choisis **Hyprland** à l'écran de connexion. Pour revenir à ton ancien
@@ -36,7 +38,7 @@ bureau : Super+M, puis choisis-le au même endroit.
 | Quoi | Détail |
 |---|---|
 | Paquets | Dépôts officiels seulement, rien de l'AUR. Le système est mis à jour au passage |
-| `~/.config` | Des liens vers ce dossier. Tes fichiers sont renommés en `.avant-hyprland-fr` |
+| `~/.config` | Des liens vers ce dossier. Tes fichiers sont renommés en `.avant-hyprlude` |
 | Applis GTK | Thème sombre, icônes Papirus, police Inter : **visible aussi dans GNOME** |
 | Services | Bluetooth et profils d'énergie, s'ils ne sont pas déjà actifs |
 | Écran de connexion | Aucun changement s'il y en a un ; sinon, SDDM est proposé |
@@ -69,8 +71,8 @@ le dossier `Fonds` de tes images.
 ## Mettre à jour, désinstaller
 
 ```bash
-~/hyprland-fr/scripts/mettre-a-jour.sh   # garde tes réglages
-~/hyprland-fr/desinstaller.sh            # remet tes anciens fichiers et réglages
+~/hyprlude/scripts/mettre-a-jour.sh   # garde tes réglages
+~/hyprlude/desinstaller.sh            # remet tes anciens fichiers et réglages
 ```
 
 La désinstallation propose aussi de retirer les paquets ajoutés, avec ta confirmation.

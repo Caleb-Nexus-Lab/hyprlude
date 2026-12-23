@@ -13,7 +13,7 @@ from_menu() { [ -f "$marker" ] && [ $(( $(date +%s) - $(stat -c %Y "$marker") ))
 case "$event" in
     added)
         sleep 1   # laisser Hyprland configurer l'écran
-        ~/hyprland-fr/scripts/wallpaper.sh restore "$name" >/dev/null 2>&1
+        ~/hyprlude/scripts/wallpaper.sh restore "$name" >/dev/null 2>&1
         from_menu && exit 0
         # Écran présent dès l'ouverture de la session : rien à annoncer
         age=$(ps -o etimes= -p "$(pgrep -xo Hyprland)" 2>/dev/null); [ "${age:-99}" -lt 15 ] && exit 0
@@ -26,7 +26,7 @@ for m in json.load(sys.stdin):
             -A "menu=Choisir l'affichage" \
             "Écran branché : ${desc:-$name}" \
             "Étendu à droite par défaut — Super+P pour changer")
-        [ "$action" = menu ] && ~/hyprland-fr/scripts/display-menu.sh
+        [ "$action" = menu ] && ~/hyprlude/scripts/display-menu.sh
         ;;
     removed)
         # Écran simplement désactivé (toujours connecté, ex. via Super+P) : rien à faire
@@ -37,7 +37,7 @@ sys.exit(0 if any(m['name'] == '$name' for m in json.load(sys.stdin)) else 1)" &
         # garantir que l'écran intégré se rallume
         hyprctl reload >/dev/null
         sleep 0.5
-        ~/hyprland-fr/scripts/wallpaper.sh restore >/dev/null 2>&1
+        ~/hyprlude/scripts/wallpaper.sh restore >/dev/null 2>&1
         notify-send -a "Affichage" -i video-display "Écran débranché : $name" 2>/dev/null
         ;;
 esac

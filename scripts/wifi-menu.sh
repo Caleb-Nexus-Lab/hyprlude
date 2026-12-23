@@ -49,7 +49,7 @@ case "$choice" in
     *"Activer le Wi-Fi"*)    nmcli radio wifi on;  exit ;;
     *"Actualiser la liste"*) exec "$0" --actualiser ;;
     *"Paramètres réseau"*)   nm-connection-editor & exit ;;
-    "󰦝  VPN…")              exec ~/hyprland-fr/scripts/vpn-menu.sh ;;
+    "󰦝  VPN…")              exec ~/hyprlude/scripts/vpn-menu.sh ;;
 esac
 
 # Extraire le SSID : retirer icône + cadenas + suffixe « (connecté) »

@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
 # =============================================================================
-# install.sh — installe hyprland-fr à côté du bureau existant (GNOME, KDE…)
+# install.sh — installe hyprlude à côté du bureau existant (GNOME, KDE…)
 #
-#   ~/hyprland-fr/install.sh            installation (demande le mot de passe sudo)
-#   ~/hyprland-fr/install.sh --essai    montre ce qui serait fait, sans rien changer
-#   ~/hyprland-fr/install.sh --maj      après une mise à jour du dépôt (scripts/mettre-a-jour.sh)
+#   ~/hyprlude/install.sh            installation (demande le mot de passe sudo)
+#   ~/hyprlude/install.sh --essai    montre ce qui serait fait, sans rien changer
+#   ~/hyprlude/install.sh --maj      après une mise à jour du dépôt (scripts/mettre-a-jour.sh)
 # Sans questions (tests) :  --oui [--clavier fr:bepo] [--ville Lille] [--connexion]
 #
 # Peut être relancé sans risque. Une configuration existante est mise de côté
-# (<nom>.avant-hyprland-fr) et remise en place par desinstaller.sh.
+# (<nom>.avant-hyprlude) et remise en place par desinstaller.sh.
 # Ne touche ni au pare-feu, ni à PAM, ni à l'écran de connexion s'il y en a déjà un.
 # =============================================================================
 set -euo pipefail
 
 RACINE=$(dirname "$(realpath "$0")")
-ETAT=${XDG_STATE_HOME:-$HOME/.local/state}/hyprland-fr      # ce que desinstaller.sh doit défaire
+ETAT=${XDG_STATE_HOME:-$HOME/.local/state}/hyprlude      # ce que desinstaller.sh doit défaire
 ESSAI=0; MAJ=0; OUI=0; CLAVIER=""; VILLE=""; CONNEXION=""
 while (($#)); do
     case $1 in
@@ -47,10 +47,10 @@ question() {   # question <texte> <o|n par défaut>
 command -v pacman >/dev/null && grep -qE '^ID(_LIKE)?=.*\barch\b' /etc/os-release ||
     die "ce bureau est prévu pour Arch Linux (ou un dérivé proche comme EndeavourOS)"
 ! grep -q '^ID=manjaro' /etc/os-release || warn "Manjaro : non testé, ses paquets ont du retard sur Arch"
-[[ $RACINE == "$HOME/hyprland-fr" ]] || die "le dépôt doit être dans ~/hyprland-fr (ici : $RACINE)"
+[[ $RACINE == "$HOME/hyprlude" ]] || die "le dépôt doit être dans ~/hyprlude (ici : $RACINE)"
 
 if ! ((MAJ)); then
-    info "Installation de hyprland-fr"
+    info "Installation de hyprlude"
     cat <<TXT
     Ce qui va se passer :
       • mise à jour du système et installation des paquets (dépôts officiels seulement) ;
@@ -151,7 +151,7 @@ lien() {   # lien <chemin dans le dépôt> <chemin dans ~>
     local src="$RACINE/$1" dst="$HOME/$2" cote=""
     [[ -L $dst && $(readlink "$dst") == "$src" ]] && return
     if [[ -e $dst || -L $dst ]]; then
-        cote="$dst.avant-hyprland-fr"
+        cote="$dst.avant-hyprlude"
         while [[ -e $cote || -L $cote ]]; do cote+="-bis"; done
         run mv -T "$dst" "$cote"
         warn "~/$2 existait : mis de côté → ${cote/#$HOME/\~}"
@@ -167,7 +167,7 @@ lien gtk/gtk4.css      .config/gtk-4.0/gtk.css          # idem
 lien qt6ct/colors      .config/qt6ct/colors
 [[ -e $HOME/.config/Thunar/uca.xml ]] || lien thunar/uca.xml .config/Thunar/uca.xml
 lien install/mimeapps.list                        .local/share/applications/hyprland-mimeapps.list
-lien applications/hyprland-fr-parametres.desktop  .local/share/applications/hyprland-fr-parametres.desktop
+lien applications/hyprlude-parametres.desktop  .local/share/applications/hyprlude-parametres.desktop
 ok "liens en place"
 run mkdir -p "$RACINE/qt6ct/colors" "$RACINE/imv"
 run python3 "$RACINE/scripts/modeles.py"
@@ -176,7 +176,7 @@ run python3 "$RACINE/scripts/modeles.py"
 QT=$HOME/.config/qt6ct/qt6ct.conf
 if ! grep -qs 'colors/matugen.conf' "$QT"; then
     cote=""
-    [[ -e $QT ]] && { cote="$QT.avant-hyprland-fr"; run mv "$QT" "$cote"; }
+    [[ -e $QT ]] && { cote="$QT.avant-hyprlude"; run mv "$QT" "$cote"; }
     ((ESSAI)) || sed "/^#/d; s|@HOME@|$HOME|" "$RACINE/qt6ct/qt6ct.conf.modele" > "$QT"
     noter fichiers "$QT	$cote"
 fi
@@ -245,6 +245,6 @@ info "Terminé"
 cat <<TXT
     Redémarre (ou déconnecte-toi), puis choisis « Hyprland » à l'écran de connexion.
     Super+F1 : les raccourcis essentiels    Super+I : Paramètres
-    Mettre à jour : ~/hyprland-fr/scripts/mettre-a-jour.sh
-    Désinstaller  : ~/hyprland-fr/desinstaller.sh
+    Mettre à jour : ~/hyprlude/scripts/mettre-a-jour.sh
+    Désinstaller  : ~/hyprlude/desinstaller.sh
 TXT
