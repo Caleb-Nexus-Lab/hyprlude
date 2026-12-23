@@ -1,0 +1,138 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "ignore-gtk-theme": true,
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "layer-shell": true,
+  "layer-shell-cover-screen": true,
+  "cssPriority": "user",
+  "control-center-margin-top": 8,
+  "control-center-margin-bottom": 8,
+  "control-center-margin-right": 10,
+  "control-center-margin-left": 0,
+  "control-center-width": 420,
+  "control-center-height": 720,
+  "fit-to-screen": false,
+  "notification-window-width": 400,
+  "notification-2fa-action": true,
+  "notification-inline-replies": true,
+  "notification-body-image-height": 100,
+  "notification-body-image-width": 200,
+  "notification-grouping": true,
+  "image-visibility": "when-available",
+  "timeout": 8,
+  "timeout-low": 4,
+  "timeout-critical": 0,
+  "transition-time": 200,
+  "relative-timestamps": true,
+  "keyboard-shortcuts": true,
+  "hide-on-clear": false,
+  "hide-on-action": true,
+  "script-fail-notify": true,
+  "text-empty": "Aucune notification",
+  "widgets": [
+    "title",
+    "buttons-grid",
+    "volume",
+    "backlight",
+    "mpris",
+    "dnd",
+    "notifications"
+  ],
+  "widget-config": {
+    "title": {
+      "text": "Notifications",
+      "clear-all-button": true,
+      "button-text": "Tout effacer"
+    },
+    "dnd": {
+      "text": "Ne pas déranger"
+    },
+    "notifications": {
+      "vexpand": true
+    },
+    "volume": {
+      "label": "󰕾",
+      "show-per-app": true,
+      "show-per-app-icon": true,
+      "show-per-app-label": false,
+      "empty-list-label": "Aucune application ne joue de son"
+    },
+    "backlight": {
+      "label": "󰃠",
+      "device": "@RETROECLAIRAGE@",
+      "subsystem": "backlight"
+    },
+    "mpris": {
+      "autohide": true,
+      "show-album-art": "always"
+    },
+    "buttons-grid": {
+      "buttons-per-row": 5,
+      "actions": [
+        {
+          "label": "󰤨",
+          "type": "toggle",
+          "command": "sh -c '$HOME/hyprland-fr/scripts/quick-settings.sh wifi set'",
+          "update-command": "sh -c '$HOME/hyprland-fr/scripts/quick-settings.sh wifi status'"
+        },
+        {
+          "label": "󰂯",
+          "type": "toggle",
+          "command": "sh -c '$HOME/hyprland-fr/scripts/quick-settings.sh bluetooth set'",
+          "update-command": "sh -c '$HOME/hyprland-fr/scripts/quick-settings.sh bluetooth status'"
+        },
+        {
+          "label": "󰖔",
+          "type": "toggle",
+          "command": "sh -c '$HOME/hyprland-fr/scripts/quick-settings.sh nightlight set'",
+          "update-command": "sh -c '$HOME/hyprland-fr/scripts/quick-settings.sh nightlight status'"
+        },
+        {
+          "label": "󰾆",
+          "type": "toggle",
+          "command": "sh -c '$HOME/hyprland-fr/scripts/quick-settings.sh powersaver set'",
+          "update-command": "sh -c '$HOME/hyprland-fr/scripts/quick-settings.sh powersaver status'"
+        },
+        {
+          "label": "󰹑",
+          "command": "sh -c 'swaync-client -cp; sleep 0.4; ~/hyprland-fr/scripts/screenshot.sh area'"
+        },
+        {
+          "label": "󰖩",
+          "command": "sh -c 'swaync-client -cp; ~/hyprland-fr/scripts/wifi-menu.sh'"
+        },
+        {
+          "label": "󰂳",
+          "command": "sh -c 'swaync-client -cp; ~/hyprland-fr/scripts/bluetooth-menu.sh'"
+        },
+        {
+          "label": "󰓃",
+          "command": "sh -c 'swaync-client -cp; pavucontrol'"
+        },
+        {
+          "label": "󰒓",
+          "command": "sh -c 'swaync-client -cp; $HOME/hyprland-fr/scripts/settings.sh'"
+        },
+        {
+          "label": "󰌾",
+          "command": "sh -c 'swaync-client -cp; sleep 0.3; $HOME/hyprland-fr/scripts/lock.sh'"
+        },
+        {
+          "label": "󰐥",
+          "command": "sh -c 'swaync-client -cp; ~/hyprland-fr/scripts/power-menu.sh'"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "journal-applis": {
+      "exec": "sh -c '$HOME/hyprland-fr/scripts/notif-journal.sh'",
+      "app-name": ".*"
+    }
+  },
+  "control-center-positionX": "right",
+  "control-center-positionY": "top"
+}

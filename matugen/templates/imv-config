@@ -1,0 +1,16 @@
+# Généré par matugen depuis {{image}} — ne pas éditer à la main
+# imv — visionneuse d'images : ←/→ image préc./suiv., +/- zoom, f plein écran, x supprimer de la liste
+[options]
+background = {{colors.surface.default.hex_stripped}}
+overlay = true
+overlay_font = JetBrainsMono Nerd Font:11
+overlay_text_color = {{colors.on_surface.default.hex_stripped}}
+overlay_background_color = {{colors.surface_container.default.hex_stripped}}
+overlay_background_alpha = dd
+overlay_text = $imv_current_index/$imv_file_count  ·  $(basename "$imv_current_file")  ·  ${imv_width}x${imv_height}  ·  $imv_scale%
+title_text = imv — $(basename "$imv_current_file")
+
+[binds]
+<Shift+Delete> = exec rm "$imv_current_file"; close
+<Ctrl+c> = exec wl-copy --type image/png < "$imv_current_file"
+w = exec ~/hyprland-fr/scripts/wallpaper.sh set "$imv_current_file"

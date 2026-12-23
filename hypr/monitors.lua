@@ -1,0 +1,56 @@
+-- =============================================================================
+-- Écrans — règles PERMANENTES (chargées par hyprland.lua)
+--
+-- Les choix faits avec Super+P (étendre, dupliquer…) sont temporaires :
+-- ils sont oubliés quand on débranche l'écran ou qu'on rouvre le couvercle.
+--
+-- Diagnostic : hyprctl monitors all
+-- =============================================================================
+
+-- Règle par défaut pour tout écran inconnu : résolution native, placé à droite
+-- du précédent, échelle calculée automatiquement.
+hl.monitor({
+    output   = "",
+    mode     = "preferred",
+    position = "auto-right",
+    scale    = "auto",
+})
+
+-- Exemple pour un écran que tu branches souvent (repéré par sa description,
+-- voir « hyprctl monitors » ; marche quel que soit le port utilisé) :
+-- hl.monitor({
+--     output   = "desc:Dell Inc. DELL U2720Q XXXXXX",
+--     mode     = "3840x2160@60",
+--     position = "auto-right",
+--     scale    = 1.5,
+-- })
+
+-- Réglages choisis dans l'appli Paramètres (panneau Écrans) : chargés en dernier,
+-- donc prioritaires sur les règles ci-dessus. Fichier généré, absent au départ.
+pcall(dofile, os.getenv("HOME") .. "/.config/hypr/monitors-saved.lua")
+
+-- Fréquence impossible pour la liaison : un écran réglé en direct (ex. 144 Hz, règle enregistrée
+-- par sa description) puis branché par un dock qui propose moins. Si la fréquence demandée n'est
+-- pas dans les modes de l'écran, on prend la meilleure de la même définition.
+local function frequence_possible()
+    for _, m in ipairs(hl.get_monitors()) do
+        local actuel, meilleur, existe = m.mode, nil, false
+        if type(actuel) == "table" and type(m.available_modes) == "table" then
+            for _, mode in ipairs(m.available_modes) do
+                if mode.width == actuel.width and mode.height == actuel.height then
+                    if math.abs(mode.refresh_rate - actuel.refresh_rate) < 0.5 then existe = true end
+                    if not meilleur or mode.refresh_rate > meilleur.refresh_rate then meilleur = mode end
+                end
+            end
+            if not existe and meilleur then
+                hl.monitor({ output = m.name, mode = string.format("%dx%d@%.3f",
+                    meilleur.width, meilleur.height, meilleur.refresh_rate) })
+            end
+        end
+    end
+end
+for _, evenement in ipairs({ "hyprland.start", "config.reloaded", "monitor.added" }) do
+    hl.on(evenement, function()
+        hl.timer(frequence_possible, { timeout = 500, type = "oneshot" })
+    end)
+end

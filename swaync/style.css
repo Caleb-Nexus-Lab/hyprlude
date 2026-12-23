@@ -1,0 +1,107 @@
+/* =============================================================================
+   swaync — centre de contrôle + notifications
+   Thème par défaut + couleurs générées depuis le fond d'écran (matugen) :
+     vars.css   -> variables du thème par défaut
+     colors.css -> rôles communs (@bg, @accent, @text…) partagés avec waybar
+   ============================================================================= */
+@import url("file:///etc/xdg/swaync/style.css");
+@import url("vars.css");
+@import url("colors.css");
+
+* {
+  font-family: "Inter", "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+}
+
+:root {
+  --border-radius: 14px;
+  --font-size-body: 15px;
+  --font-size-summary: 16px;
+  --notification-icon-size: 48px;
+}
+
+/* verre dépoli : fonds translucides, cartes à peine plus claires.
+   GTK 4.24 décide lui-même du flou (protocole ext-background-effect) : sans
+   « backdrop-filter », il n'en demande aucun et les règles Hyprland sont ignorées.
+   Le rayon est celui d'Hyprland (decoration.blur), la valeur ici ne compte pas. */
+.control-center {
+  backdrop-filter: blur(20px);
+  border: 1px solid alpha(@text, 0.12);
+  box-shadow: inset 0 1px alpha(@text, 0.06);
+  border-radius: 20px;
+  padding: 6px;
+}
+
+.widget { margin: 6px 10px; }
+
+.widget-title > label { font-size: 16px; font-weight: 700; color: @text; }
+.widget-title > button {
+  background: alpha(@text, 0.08);
+  color: @text;
+  border: none;
+  border-radius: 10px;
+  padding: 4px 12px;
+}
+.widget-title > button:hover { background: alpha(@text, 0.14); }
+
+/* --- Grille de boutons type « réglages rapides » GNOME ------------------- */
+.widget-buttons-grid {
+  background: alpha(@text, 0.05);
+  border-radius: 14px;
+  padding: 8px;
+}
+.widget-buttons-grid flowboxchild > button {
+  background: alpha(@text, 0.08);
+  color: @text;
+  border: none;
+  border-radius: 12px;
+  min-height: 46px;
+  font-size: 19px;
+  margin: 3px;
+}
+.widget-buttons-grid flowboxchild > button:hover { background: alpha(@text, 0.14); }
+.widget-buttons-grid flowboxchild > button.toggle:checked,
+.widget-buttons-grid flowboxchild > button.active {
+  background: @accent;
+  color: @on_accent;
+}
+
+/* --- Curseurs ------------------------------------------------------------ */
+.widget-volume, .widget-backlight {
+  background: alpha(@text, 0.05);
+  border-radius: 14px;
+  padding: 6px 12px;
+}
+.widget-volume label, .widget-backlight label { font-size: 17px; color: @accent; }
+.widget-volume scale trough highlight,
+.widget-backlight scale trough highlight { background: @accent; }
+
+/* --- Ne pas déranger ----------------------------------------------------- */
+.widget-dnd { padding: 2px 4px; }
+.widget-dnd label { color: @text; }
+.widget-dnd switch:checked { background: @accent; }
+
+/* --- Lecteur média ------------------------------------------------------- */
+.widget-mpris .widget-mpris-player { border-radius: 14px; }
+
+/* --- Notifications ------------------------------------------------------- */
+/* Bulles : GTK n'accepte backdrop-filter que sur la fenêtre (les bulles sont dans une
+   liste défilante). La zone envoyée couvre toute la fenêtre, mais Hyprland ne floute que
+   les pixels dessinés (layer_rule ignore_alpha) : seules les cartes sont floutées. */
+.floating-notifications { backdrop-filter: blur(20px); }
+.notification-row .notification-background .notification {
+  border: 1px solid alpha(@text, 0.10);
+  box-shadow: inset 0 1px alpha(@text, 0.06);
+}
+.notification-row .notification-background .notification.critical {
+  border: 1px solid @red;
+}
+
+/* Ligne de notification survolée / sélectionnée : pas de rectangle à angles vifs */
+.notification-row, .notification-row:focus, .notification-row:hover {
+  background: transparent;
+  outline: none;
+}
+.notification-row:focus .notification, .notification-row:hover .notification {
+  /* éclaircit le fond sans le remplacer (sinon carte presque transparente) */
+  background-image: linear-gradient(alpha(@text, 0.06), alpha(@text, 0.06));
+}

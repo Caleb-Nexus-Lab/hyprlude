@@ -1,0 +1,224 @@
+// =============================================================================
+// Waybar — barre principale
+// =============================================================================
+{
+    "layer": "top",
+    "position": "top",
+    "height": 38,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+    "spacing": 6,
+    "reload_style_on_change": true,
+
+    "modules-left": [
+        "custom/launcher",
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "custom/cava",
+        "mpris",
+        "tray",
+        "group/quick",
+        "battery",
+        "custom/notification",
+        "custom/power"
+    ],
+
+    // --- Gauche ---------------------------------------------------------------
+    "custom/launcher": {
+        "format": "󰣇",
+        "tooltip-format": "Applications",
+        "on-click": "pkill wofi || wofi --show drun"
+    },
+
+    "hyprland/workspaces": {
+        // chiffre cerclé (plein = bureau affiché), nom donné par hypr/bureaux.lua : rang du bureau
+        // dans la pile de CET écran, ou son vrai numéro si l'écran du portable est seul
+        "format": "{name}",
+        "format-icons": {
+            "active": "\uf111",
+            "default": "\uf10c",
+            "empty": "\uf10c"
+        },
+        // Bureaux de CET écran seulement (chaque écran a sa pile verticale, voir hyprland.lua) ;
+        // molette = bureau du dessus / dessous, comme Super+↑/↓
+        "on-scroll-up": "hyprctl eval 'bureau_vertical(-1)'",
+        "on-scroll-down": "hyprctl eval 'bureau_vertical(1)'"
+    },
+
+    "hyprland/window": {
+        "format": "{title}",
+        "max-length": 45,
+        "separate-outputs": true,
+        "rewrite": { "": "" }
+    },
+
+    // --- Centre ---------------------------------------------------------------
+    "clock": {
+        "interval": 1,
+        "format": "{:L%a %d %b   %H:%M:%S}",
+        "locale": "fr_FR.UTF-8",
+        "tooltip-format": "{:L%A %d %B %Y}\n\nClic : calendrier",
+        "on-click": "~/hyprland-fr/scripts/calendar.sh"
+    },
+
+    // --- Droite ---------------------------------------------------------------
+    // visualiseur audio : barres qui suivent le son, masqué en silence (scripts/cava-bar.sh)
+    "custom/cava": {
+        "exec": "~/hyprland-fr/scripts/cava-bar.sh",
+        "format": "{}",
+        "tooltip": false,
+        "on-click": "pavucontrol"
+    },
+    "mpris": {
+        "format": "{player_icon}  {title} – {artist}",
+        "format-paused": "{status_icon}  <i>{title} – {artist}</i>",
+        "player-icons": { "default": "󰎆", "firefox": "󰈹", "spotify": "\uf1bc", "mpv": "󰐊" },
+        "status-icons": { "paused": "󰏤" },
+        "title-len": 25,
+        "artist-len": 18,
+        "tooltip-format": "{player} : {title}\n{artist} — {album}\n\nClic : lecture/pause · Molette : piste",
+        "on-click": "playerctl play-pause",
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous"
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 10
+    },
+
+    // Groupe « réglages rapides » : une seule pilule pour son / luminosité / réseau / BT / énergie
+    "group/quick": {
+        "orientation": "horizontal",
+        "modules": [
+            "power-profiles-daemon",
+            "backlight",
+            "bluetooth",
+            "custom/vpn",
+            "network",
+            "pulseaudio",
+            "custom/micro"
+        ]
+    },
+
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "󰝟  muet",
+        "format-icons": {
+            "headphone": "󰋋",
+            "headset": "󰋎",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "scroll-step": 5,
+        "tooltip-format": "{desc}\n{volume}%\n\nClic : mixeur · Clic droit : muet · Molette : volume",
+        "on-click": "pavucontrol",
+        "on-click-right": "swayosd-client --output-volume mute-toggle",
+        "on-scroll-up": "swayosd-client --output-volume raise",
+        "on-scroll-down": "swayosd-client --output-volume lower"
+    },
+
+    "custom/micro": {
+        // visible seulement quand le micro par défaut est coupé (événements PipeWire)
+        "exec": "~/hyprland-fr/scripts/micro-etat.sh",
+        "return-type": "json",
+        "on-click": "swayosd-client --input-volume mute-toggle"
+    },
+
+    "network": {
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈀",
+        "format-disconnected": "󰤮",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}\n󰇚 {bandwidthDownBytes}   󰕒 {bandwidthUpBytes}\n\nClic : choisir un réseau ou un VPN",
+        "tooltip-format-ethernet": "Filaire : {ifname}\n{ipaddr}\n󰇚 {bandwidthDownBytes}   󰕒 {bandwidthUpBytes}\n\nClic : choisir un réseau",
+        "tooltip-format-disconnected": "Déconnecté\n\nClic : choisir un réseau",
+        "interval": 3,
+        "on-click": "~/hyprland-fr/scripts/wifi-menu.sh",
+        "on-click-right": "nm-connection-editor"
+    },
+
+    "custom/vpn": {
+        // visible seulement quand un VPN est monté ; rafraîchi par vpn-menu.sh (signal 9)
+        "exec": "~/hyprland-fr/scripts/vpn-menu.sh status",
+        "return-type": "json",
+        "interval": 10,
+        "signal": 9,
+        "on-click": "~/hyprland-fr/scripts/vpn-menu.sh"
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲",
+        "format-connected": "󰂱",
+        "format-no-controller": "",
+        "tooltip-format": "Bluetooth : {status}\n\nClic : appareils · Clic droit : activer/désactiver",
+        "tooltip-format-connected": "Connecté :\n{device_enumerate}\n\nClic : appareils · Clic droit : activer/désactiver",
+        "tooltip-format-enumerate-connected": "  {device_alias}",
+        "tooltip-format-enumerate-connected-battery": "  {device_alias}  {device_battery_percentage}%",
+        "on-click": "pkill wofi || ~/hyprland-fr/scripts/bluetooth-menu.sh",
+        "on-click-right": "~/hyprland-fr/scripts/bluetooth-toggle.sh"
+    },
+
+    "backlight": {
+        "format": "{icon}",
+        "format-icons": ["󰃞", "󰃟", "󰃠"],
+        "tooltip-format": "Luminosité : {percent}%\n\nMolette : ajuster",
+        "on-scroll-up": "swayosd-client --brightness raise",
+        "on-scroll-down": "swayosd-client --brightness lower"
+    },
+
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Profil d'énergie : {profile}\n\nClic : changer",
+        "format-icons": {
+            "default": "󰾅",
+            "performance": "󰓅",
+            "balanced": "󰾅",
+            "power-saver": "󰾆"
+        }
+    },
+
+    "battery": {
+        "states": { "warning": 25, "critical": 10 },
+        "format": "{icon}  {capacity}%",
+        "format-charging": "󰂄  {capacity}%",
+        "format-plugged": "󰚥  {capacity}%",
+        "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip-format": "{timeTo}\n{power:.1f} W"
+    },
+
+    "custom/notification": {
+        "tooltip": false,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󰂚<span foreground='#f38ba8'><sup>●</sup></span>",
+            "none": "󰂚",
+            "dnd-notification": "󰂛<span foreground='#f38ba8'><sup>●</sup></span>",
+            "dnd-none": "󰂛",
+            "inhibited-notification": "󰂚<span foreground='#f38ba8'><sup>●</sup></span>",
+            "inhibited-none": "󰂚",
+            "dnd-inhibited-notification": "󰂛<span foreground='#f38ba8'><sup>●</sup></span>",
+            "dnd-inhibited-none": "󰂛"
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "tooltip-format": "Verrouiller, veille, redémarrer, éteindre…",
+        "on-click": "~/hyprland-fr/scripts/power-menu.sh"
+    }
+}

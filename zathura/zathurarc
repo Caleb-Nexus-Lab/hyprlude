@@ -1,0 +1,11 @@
+# zathura — lecteur PDF/EPUB au clavier (j/k défiler, +/- zoom, d double page, r rotation, / chercher)
+set selection-clipboard clipboard
+set adjust-open         "best-fit"
+set scroll-page-aware   "true"
+set smooth-scroll       "true"
+set guioptions          ""
+set font                "Inter 10"
+set recolor-keephue     "true"
+# Ctrl+R : mode sombre pour le document (désactivé par défaut)
+set recolor             "false"
+include colors

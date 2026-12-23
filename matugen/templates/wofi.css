@@ -1,0 +1,35 @@
+/* Généré par matugen depuis {{image}} — ne pas éditer à la main */
+* {
+    font-family: "Inter", "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 16px;
+}
+window {
+    /* verre dépoli : fond translucide (flouté par Hyprland), liseré clair */
+    background-color: alpha({{colors.surface.default.hex}}, 0.55);
+    border: 1px solid alpha({{colors.on_surface.default.hex}}, 0.12);
+    border-radius: 18px;
+}
+#outer-box { padding: 12px; }
+#input {
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 10px;
+    background-color: alpha({{colors.on_surface.default.hex}}, 0.07);
+    color: {{colors.on_surface.default.hex}};
+    box-shadow: inset 0 1px alpha({{colors.on_surface.default.hex}}, 0.06);
+}
+#input:focus { border: 1px solid alpha({{colors.primary.default.hex}}, 0.5); }
+#scroll { margin: 0; }
+#entry {
+    padding: 7px 10px;
+    border-radius: 9px;
+    color: {{colors.on_surface.default.hex}};
+}
+#entry:selected {
+    background-color: alpha({{colors.on_surface.default.hex}}, 0.10);
+    outline: none;
+}
+#entry:selected #text { color: {{colors.primary.default.hex}}; }
+#text { color: {{colors.on_surface.default.hex}}; margin-left: 6px; }
+#img  { margin-right: 4px; }

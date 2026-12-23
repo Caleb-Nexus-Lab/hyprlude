@@ -1,0 +1,45 @@
+/* swayosd — bulle de volume / luminosité, verre dépoli comme swaync et waybar.
+   colors.css est généré par matugen (rôles @bg, @accent, @text… communs à waybar/swaync). */
+@import url("colors.css");
+
+window#osd {
+  backdrop-filter: blur(20px);   /* GTK 4.24 : demande le flou à Hyprland (valeur ignorée) */
+  background: alpha(@bg, 0.55);
+  border: 1px solid alpha(@text, 0.12);
+  box-shadow: inset 0 1px alpha(@text, 0.06);
+  border-radius: 999px;
+  font-family: "Inter", "Noto Sans", sans-serif;
+}
+window#osd #container { margin: 14px 20px; }
+
+window#osd image,
+window#osd label { color: @text; }
+window#osd label { font-size: 13px; font-weight: 600; min-width: 3em; }
+
+window#osd progressbar:disabled,
+window#osd image:disabled { opacity: 0.45; }
+
+window#osd progressbar,
+window#osd segmentedprogress {
+  min-height: 8px;
+  min-width: 220px;
+  border-radius: 999px;
+  background: transparent;
+  border: none;
+}
+window#osd trough,
+window#osd segment {
+  min-height: inherit;
+  border-radius: inherit;
+  border: none;
+  background: alpha(@text, 0.15);
+}
+window#osd progress,
+window#osd segment.active {
+  min-height: inherit;
+  border-radius: inherit;
+  border: none;
+  background: @accent;
+}
+window#osd segment { margin-left: 6px; }
+window#osd segment:first-child { margin-left: 0; }

@@ -1,0 +1,127 @@
+/* =============================================================================
+   Waybar — thème (couleurs générées depuis le fond d'écran)
+   ============================================================================= */
+
+@import "colors.css";   /* généré par matugen depuis le fond d'écran */
+
+* {
+    /* Inter pour le texte, JetBrains Mono Nerd Font en repli pour les icônes */
+    font-family: "Inter", "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @text;
+}
+
+tooltip {
+    background: alpha(@bg, 0.80);
+    border: 1px solid alpha(@text, 0.10);
+    border-radius: 10px;
+}
+tooltip label {
+    color: @text;
+    padding: 4px;
+}
+
+/* --- Pilules ------------------------------------------------------------- */
+#custom-launcher,
+#workspaces,
+#window,
+#clock,
+#custom-cava,
+#mpris,
+#tray,
+#quick,
+#battery,
+#custom-notification,
+#custom-power {
+    /* verre dépoli : fond translucide (flouté par Hyprland), liseré clair, reflet en haut */
+    background: alpha(@bg, 0.45);
+    border: 1px solid alpha(@text, 0.09);
+    box-shadow: inset 0 1px alpha(@text, 0.06);
+    border-radius: 14px;
+    transition: background 0.2s ease;
+    padding: 0 14px;
+    margin: 2px 0;
+}
+
+/* Pas de pilule vide quand il n'y a pas de titre de fenêtre / de lecteur */
+window#waybar.empty #window { background: transparent; border-color: transparent; }
+
+/* --- Gauche -------------------------------------------------------------- */
+#custom-launcher {
+    color: @accent;
+    font-size: 17px;
+    padding: 0 15px 0 12px;
+}
+#custom-launcher:hover { background: alpha(@text, 0.10); }
+
+#workspaces { padding: 0 6px; }
+#workspaces button {
+    color: @muted;
+    padding: 0 6px;
+    background: transparent;
+    transition: all 0.2s ease;
+}
+#workspaces button.empty  { color: @bg_hi2; }
+#workspaces button.active { color: @accent; }
+#workspaces button.urgent { color: @red; }
+#workspaces button:hover  { color: @accent2; background: transparent; box-shadow: none; }
+
+#window { color: @subtext; }
+
+/* --- Centre -------------------------------------------------------------- */
+#clock { color: @text; padding: 0 18px; font-weight: 600; font-feature-settings: "tnum"; }  /* chiffres à largeur fixe : l'heure ne « danse » pas */
+
+/* --- Droite -------------------------------------------------------------- */
+#mpris { color: @green; }
+#custom-cava { color: @accent; font-family: "JetBrainsMono Nerd Font"; letter-spacing: 1px; }
+#mpris.paused { color: @muted; }
+
+#tray { padding: 0 10px; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }
+
+/* Groupe réglages rapides : une pilule, modules espacés à l'intérieur */
+#quick { padding: 0 6px; }
+#power-profiles-daemon,
+#backlight,
+#bluetooth,
+#custom-vpn,
+#custom-micro,
+#network,
+#pulseaudio {
+    padding: 0 8px;
+    color: @text;
+}
+#power-profiles-daemon.performance { color: @orange; }
+#power-profiles-daemon.power-saver { color: @green; }
+#bluetooth.connected { color: @accent2; }
+#bluetooth.disabled, #bluetooth.off { color: @muted; }
+#network.disconnected { color: @red; }
+#custom-vpn.connected { color: @accent2; }
+#pulseaudio.muted { color: @muted; }
+#custom-micro.muted { color: @red; }
+
+#battery { color: @green; }
+#battery.charging, #battery.plugged { color: @green; }
+#battery.warning:not(.charging) { color: @yellow; }
+#battery.critical:not(.charging) {
+    color: @bg_dim;
+    background: @red;
+    animation: blink 1s steps(2) infinite;
+}
+@keyframes blink { to { background: alpha(@red, 0.4); } }
+
+#custom-notification { color: @text; padding: 0 13px; }
+
+#custom-power {
+    color: @red;
+    padding: 0 15px 0 13px;
+}
+#custom-power:hover { background: alpha(@red, 0.14); }

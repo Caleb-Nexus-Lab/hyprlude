@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+  <action>
+    <icon>utilities-terminal</icon>
+    <name>Ouvrir un terminal ici</name>
+    <unique-id>term-kitty-1</unique-id>
+    <command>kitty --directory %f</command>
+    <description>Ouvre kitty dans ce dossier</description>
+    <patterns>*</patterns>
+    <startup-notify/>
+    <directories/>
+  </action>
+  <action>
+    <icon>edit-copy</icon>
+    <name>Copier le chemin</name>
+    <unique-id>copy-path-1</unique-id>
+    <command>sh -c 'printf "%%s" "$1" | wl-copy' _ %f</command>
+    <description>Copie le chemin complet dans le presse-papier</description>
+    <patterns>*</patterns>
+    <directories/>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+  </action>
+</actions>

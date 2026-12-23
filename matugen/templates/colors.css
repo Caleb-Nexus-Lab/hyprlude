@@ -1,0 +1,18 @@
+/* Généré par matugen depuis {{image}} — ne pas éditer à la main */
+@define-color bg        {{colors.surface.default.hex}};
+@define-color bg_dim    {{colors.surface_container_lowest.default.hex}};
+@define-color bg_alt    {{colors.surface_container_low.default.hex}};
+@define-color bg_hi     {{colors.surface_container_high.default.hex}};
+@define-color bg_hi2    {{colors.surface_container_highest.default.hex}};
+@define-color border    {{colors.outline_variant.default.hex}};
+@define-color muted     {{colors.outline.default.hex}};
+@define-color text      {{colors.on_surface.default.hex}};
+@define-color subtext   {{colors.on_surface_variant.default.hex}};
+@define-color accent    {{colors.primary.default.hex}};
+@define-color on_accent {{colors.on_primary.default.hex}};
+@define-color accent2   {{colors.tertiary.default.hex}};
+@define-color secondary {{colors.secondary.default.hex}};
+@define-color red       {{colors.error.default.hex}};
+@define-color green     #9ece6a;
+@define-color yellow    #e0af68;
+@define-color orange    #ff9e64;

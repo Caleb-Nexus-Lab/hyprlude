@@ -1,0 +1,12 @@
+width=520
+height=420
+location=center
+show=drun
+prompt=Rechercher…
+allow_images=true
+image_size=24
+insensitive=true
+single_click=true
+no_actions=true
+gtk_dark=true
+term=kitty

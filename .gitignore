@@ -1,0 +1,36 @@
+# Couleurs générées par matugen (à chaque changement de fond d'écran)
+waybar/colors.css
+swaync/colors.css
+swaync/vars.css
+swayosd/colors.css
+wofi/style.css
+hypr/colors.lua
+hypr/hyprlock-colors.conf
+kitty/colors.conf
+gtk/gtk3.css
+gtk/gtk4.css
+zathura/colors
+imv/config
+qt6ct/colors/
+
+# Copies modifiables, créées depuis les *.modele.* (scripts/modeles.py)
+waybar/config.jsonc
+swaync/config.json
+gtk/settings.ini
+*.nouveau
+.modeles-installes/
+
+# Choix faits dans l'appli Paramètres
+hypr/settings.json
+hypr/settings.lua
+hypr/binds.json
+hypr/binds.lua
+hypr/monitors-saved.json
+hypr/monitors-saved.lua
+hypr/wallpaper.local.conf
+
+# Réglages personnels
+perso/*
+!perso/LISEZMOI.md
+
+__pycache__/

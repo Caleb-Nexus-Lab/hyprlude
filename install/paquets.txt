@@ -1,0 +1,19 @@
+# Paquets du bureau, tous dans les dépôts officiels d'Arch (aucun paquet AUR).
+# Séparés par des espaces ; « # » = commentaire. Lu par install.sh.
+
+# Hyprland et ses compagnons
+hyprland hyprlock hyprpolkitagent hyprsunset xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
+qt5-wayland qt6-wayland qt6ct kitty wofi waybar swaync swayosd awww matugen
+# Son, luminosité
+pipewire pipewire-pulse wireplumber pavucontrol playerctl brightnessctl cava
+# Réseau, Bluetooth, batterie (nm-connection-editor : réglages réseau avancés)
+networkmanager nm-connection-editor blueman bluez bluez-utils upower
+# Presse-papier, captures, notifications, appli Paramètres et calendrier (GTK4)
+cliphist wl-clipboard grim slurp libnotify gtk4-layer-shell python-gobject libadwaita
+# Fichiers et petites applis
+thunar thunar-archive-plugin thunar-volman gvfs tumbler ffmpegthumbnailer file-roller udiskie
+imv zathura zathura-pdf-mupdf tesseract-data-fra mpv mousepad
+# Apparence
+adw-gtk-theme papirus-icon-theme adwaita-cursors inter-font ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji
+# Outils utilisés par les scripts
+git python curl xdg-user-dirs xdg-utils mesa
