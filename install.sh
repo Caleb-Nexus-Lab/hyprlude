@@ -207,7 +207,9 @@ if ! compgen -G "$images/Fonds/*.[jJpPwW][pPnNeE]*[gGpP]" >/dev/null; then
     ok "fonds d'écran d'Hyprland copiés dans ${images/#$HOME/\~}/Fonds (ajoute les tiens)"
 fi
 
-run bash "$RACINE/scripts/wallpaper.sh" preparer && ok "couleurs du bureau générées depuis le fond d'écran"
+# Délai maximal : une palette manquante ne doit jamais bloquer l'installation (refaite à la connexion)
+if run timeout 60 bash "$RACINE/scripts/wallpaper.sh" preparer; then ok "couleurs du bureau générées depuis le fond d'écran"
+else warn "couleurs non générées : elles le seront à la première connexion"; fi
 
 # --- 5. Services ----------------------------------------------------------------------------
 info "Services"

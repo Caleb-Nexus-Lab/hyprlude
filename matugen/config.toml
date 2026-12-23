@@ -26,7 +26,8 @@ post_hook   = 'touch ~/.config/qt6ct/qt6ct.conf 2>/dev/null || true'
 [templates.swaync]
 input_path  = '~/hyprland-fr/matugen/templates/swaync-colors.css'
 output_path = '~/hyprland-fr/swaync/vars.css'
-post_hook   = 'swaync-client -rs >/dev/null 2>&1 || true'
+# swaync-client attend sans fin si swaync ne tourne pas (installation, autre bureau)
+post_hook   = 'pgrep -x swaync >/dev/null && timeout 5 swaync-client -rs >/dev/null 2>&1 || true'
 
 [templates.wofi]
 input_path  = '~/hyprland-fr/matugen/templates/wofi.css'
